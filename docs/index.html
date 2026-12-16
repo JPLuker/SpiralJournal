@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="An unofficial Wizard101 journal for quests, badges, and progress across your wizards.">
+<meta property="og:title" content="Spiral Journal - Track your Spiral progress">
+<meta property="og:description" content="An unofficial Wizard101 journal for quests, badges, and progress across your wizards.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://jpluker.github.io/SpiralJournal/">
+<meta property="og:image" content="https://jpluker.github.io/SpiralJournal/app/icons/spiral-512.png">
+<meta name="twitter:card" content="summary">
+<title>Spiral Journal - Track your Spiral progress</title>
+<link rel="icon" href="./app/icons/spiral-192.png">
+<style>
+:root{color-scheme:light dark;--base:#faf5e8;--ink:#281b32;--muted:#574467;--accent:#643e76;--button:#482653;--button-ink:#fff5de;--line:#866e8e}
+@media(prefers-color-scheme:dark){:root{--base:#15101c;--ink:#f5ead4;--muted:#d4c6d9;--accent:#ffe3a2;--button:#ffe3a2;--button-ink:#271728;--line:#9a7b87}}
+*{box-sizing:border-box} body{margin:0;background:var(--base);color:var(--ink);font:1rem/1.6 system-ui,sans-serif} header,main,footer{width:min(100% - 2rem,60rem);margin-inline:auto}
+header{display:flex;align-items:center;gap:.6rem;padding-block:1.25rem;border-bottom:1px solid var(--line);font:1.22rem Georgia,serif} header img{display:block}
+h1,h2{font-family:Georgia,serif;font-weight:normal;line-height:1.12} h1{font-size:clamp(2.7rem,8vw,5.3rem);margin:.35rem 0 1rem;max-width:12ch} h2{font-size:clamp(1.55rem,4vw,2.1rem);margin:0 0 .55rem} p{max-width:58ch;color:var(--muted);margin:0 0 1rem}
+.hero{padding-block:clamp(2.5rem,8vw,5.5rem) 2.5rem}.eyebrow{color:var(--accent);font-size:.85rem;font-weight:700;letter-spacing:.06em}
+a{color:var(--accent);text-underline-offset:.2em} a:focus-visible{outline:3px solid var(--accent);outline-offset:4px}
+.button{display:inline-flex;align-items:center;min-height:48px;padding:.65rem 1.1rem;border-radius:.55rem;background:var(--button);color:var(--button-ink);font-weight:700;text-decoration:none}
+section:not(.hero){padding-block:1.6rem;border-top:1px solid var(--line)} footer{padding-block:1.25rem 2rem;border-top:1px solid var(--line);font-size:.92rem}
+footer nav{display:flex;flex-wrap:wrap;gap:.25rem 1rem;margin-bottom:.8rem} footer a,.report a{display:inline-flex;align-items:center;min-height:44px}
+figure{margin:2rem 0 0} figure img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:.65rem}
+</style>
+</head>
+<body>
+<header><img src="./app/icons/spiral-192.png" width="36" height="36" alt="">Spiral Journal</header>
+<main>
+<section class="hero">
+<p class="eyebrow">Unofficial Wizard101 companion</p>
+<h1>Track your Spiral progress</h1>
+<p>See what’s next in the story, check off badges, and keep a separate journal for each wizard.</p>
+<a class="button" href="./app/">Open Spiral Journal</a>
+<figure><img src="./img/journal.jpg" width="1000" height="660" alt="An empty Spiral Journal showing the wizard selector, world progress, and the next Wizard City quest."></figure>
+</section>
+<section aria-labelledby="privacy"><h2 id="privacy">Your progress stays with you</h2><p>No game login, analytics, or automatic sync. Your progress stays in this browser. Export a backup in Settings to move it to another device.</p></section>
+<section class="report" aria-labelledby="report"><h2 id="report">Found a problem?</h2><p>Tell us which quest, badge, or screen was affected. Don’t include your backup or personal information.</p><a href="https://github.com/JPLuker/SpiralJournal/issues/new/choose">Report an issue on GitHub</a></section>
+</main>
+<footer><nav aria-label="Project links"><a href="./app/">Open Spiral Journal</a><a href="https://github.com/JPLuker/SpiralJournal">Source on GitHub</a><a href="https://github.com/JPLuker/SpiralJournal/issues/new/choose">Report an issue</a><a href="https://github.com/JPLuker/SpiralJournal/blob/main/SECURITY.md">Security</a></nav><p>© 2026 Joseph Luker. Not affiliated with KingsIsle Entertainment.</p></footer>
+</body>
+</html>

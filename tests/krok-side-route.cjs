@@ -1,7 +1,7 @@
 const assert=require('node:assert/strict');
 const fs=require('node:fs');
 const vm=require('node:vm');
-const data=require('../dist/quests.json');
+const data=require('../docs/app/quests.json');
 const all=data.rows.map(([id,name,world,kind,order,zone])=>({id,name,world,kind,order,zone}));
 const world='Krokotopia', rows=all.filter(q=>q.world===world);
 const chains=data.sideChains.filter(c=>c.world===world);
@@ -16,7 +16,7 @@ for(const c of chains){
  }
 }
 const context=vm.createContext({data,all,rows,world,chains,assert,Set,Map});
-for(const file of ['guided-route','next-activities']) vm.runInContext(fs.readFileSync('dist/'+file+'.js','utf8'),context);
+for(const file of ['guided-route','next-activities']) vm.runInContext(fs.readFileSync('docs/app/'+file+'.js','utf8'),context);
 vm.runInContext(`
  sidePlacements=data.sidePlacements;
  const route=orderGuidedWorld(rows,chains,data.branches);

@@ -13,7 +13,7 @@ if ('serviceWorker' in navigator) {
    ?'Ready to use offline on this device.'
    :'Offline copy not ready. Reopen Spiral Journal while online.';
  });
- navigator.serviceWorker.register('/sw.js', {updateViaCache:'none'}).then(prepareOffline).catch(()=>{
+ navigator.serviceWorker.register('./sw.js', {updateViaCache:'none'}).then(prepareOffline).catch(()=>{
   if(journalOfflineStatus)journalOfflineStatus.textContent='Offline use isn’t available in this browser.';
  });
  addEventListener('online',()=>prepareOffline().catch(()=>{}));

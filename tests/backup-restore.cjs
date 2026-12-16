@@ -2,8 +2,8 @@ const assert=require('node:assert/strict');
 const fs=require('node:fs');
 const vm=require('node:vm');
 const crypto=require('node:crypto');
-const field=fs.readFileSync('dist/field-guide.js','utf8');
-const app=fs.readFileSync('dist/app.js','utf8');
+const field=fs.readFileSync('docs/app/field-guide.js','utf8');
+const app=fs.readFileSync('docs/app/app.js','utf8');
 const elements=new Map();
 function el(id){
  if(!elements.has(id))elements.set(id,{value:'',textContent:'',handlers:{},

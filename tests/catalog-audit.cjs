@@ -1,5 +1,5 @@
 const assert=require('node:assert/strict');
-const d=require('../dist/quests.json');
+const d=require('../docs/app/quests.json');
 const rows=new Map(d.rows.map(q=>[q[0],q]));
 assert.equal(rows.size,d.rows.length);
 for(const branch of Object.values(d.branches)){

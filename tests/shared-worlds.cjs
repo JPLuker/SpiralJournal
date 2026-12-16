@@ -1,14 +1,14 @@
 const assert=require('node:assert/strict'),fs=require('node:fs'),vm=require('node:vm');
-const html=fs.readFileSync('dist/index.html','utf8');
+const html=fs.readFileSync('docs/app/index.html','utf8');
 assert.equal((html.match(/id="world-rail"/g)||[]).length,1);
 assert.ok(html.indexOf('id="world-rail"')<html.indexOf('id="open-quests"'));
 assert.ok(html.indexOf('id="world-rail"')<html.indexOf('id="quests-screen"'));
-const css=fs.readFileSync('dist/style.css','utf8');
+const css=fs.readFileSync('docs/app/style.css','utf8');
 assert.match(css,/flex:0 0 8\.35rem;inline-size:8\.35rem/);
 assert.match(css,/block-size:3\.55rem;min-block-size:3\.55rem/);
 assert.ok(html.indexOf('id="open-professions"')>html.indexOf('id="settingsdialog"'));
-const source=fs.readFileSync('dist/badge-catalog.js','utf8')+'\n'+fs.readFileSync('dist/field-guide.js','utf8');
-const destinations=[...new Set(JSON.parse(fs.readFileSync('dist/quests.json','utf8')).rows.map(row=>row[2]))].slice(0,25);
+const source=fs.readFileSync('docs/app/badge-catalog.js','utf8')+'\n'+fs.readFileSync('docs/app/field-guide.js','utf8');
+const destinations=[...new Set(JSON.parse(fs.readFileSync('docs/app/quests.json','utf8')).rows.map(row=>row[2]))].slice(0,25);
 const ctx=vm.createContext({assert,destinations});
 vm.runInContext(source+
  `const w={fieldGuide:normalizeFieldGuide({badges:['unicorn','gobbler-25','promotions','krok-hero']}),questDone:['1het2al']};

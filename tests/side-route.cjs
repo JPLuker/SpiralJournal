@@ -1,12 +1,12 @@
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const vm = require('node:vm');
-const data = require('../dist/quests.json');
+const data = require('../docs/app/quests.json');
 const rows = data.rows.map(([id,name,world,kind,order,zone])=>({id,name,world,kind,order,zone}));
 const chains = data.sideChains.filter(c=>c.world==='Wizard City');
 const context = vm.createContext({data,rows,chains,assert,Set,Map});
 for(const file of ['guided-route','next-activities','world-extras']){
- vm.runInContext(fs.readFileSync('dist/'+file+'.js','utf8'),context);
+ vm.runInContext(fs.readFileSync('docs/app/'+file+'.js','utf8'),context);
 }
 vm.runInContext(`
  sidePlacements=data.sidePlacements;
@@ -70,7 +70,7 @@ vm.runInContext(`
  assert.equal(nextOnGuide(route,pirates,storyDone,data.branches,chains,4,new Set([pirates.id]))?.id,'ekwpx');
  assert.equal(storyDone.has(pirates.id),false);
 `,context);
-assert.match(fs.readFileSync('dist/field-guide.js','utf8'),/\['unicorn','Hero of Unicorn Way','[^']*Grim Tales[^']*Pesky Pirates[^']*Saving Private O’Ryan/);
-assert.doesNotMatch(fs.readFileSync('dist/index.html','utf8'),/qotherjump/);
-assert.match(fs.readFileSync('dist/index.html','utf8'),/Show side quests/);
+assert.match(fs.readFileSync('docs/app/field-guide.js','utf8'),/\['unicorn','Hero of Unicorn Way','[^']*Grim Tales[^']*Pesky Pirates[^']*Saving Private O’Ryan/);
+assert.doesNotMatch(fs.readFileSync('docs/app/index.html','utf8'),/qotherjump/);
+assert.match(fs.readFileSync('docs/app/index.html','utf8'),/Show side quests/);
 console.log('Confirmed order, unique rows, named chains, lane placement, Smiths gates and a single side-quest switch.');

@@ -1,6 +1,6 @@
 const assert=require('node:assert/strict'),fs=require('node:fs'),vm=require('node:vm');
-const src=fs.readFileSync('dist/app.js','utf8');
-const colors=fs.readFileSync('dist/style.css','utf8');
+const src=fs.readFileSync('docs/app/app.js','utf8');
+const colors=fs.readFileSync('docs/app/style.css','utf8');
 let browserColor;
 const document={documentElement:{dataset:{}},querySelector:()=>({setAttribute:(_,v)=>{browserColor=v}})};
 const setup=src.slice(src.indexOf('const schoolChrome='),src.indexOf('function draw(){'));

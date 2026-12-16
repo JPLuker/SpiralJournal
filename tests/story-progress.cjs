@@ -1,6 +1,6 @@
 const assert=require('node:assert/strict');
 const fs=require('node:fs'),vm=require('node:vm');
-const html=fs.readFileSync('dist/index.html','utf8'), js=fs.readFileSync('dist/catalog.js','utf8');
+const html=fs.readFileSync('docs/app/index.html','utf8'), js=fs.readFileSync('docs/app/catalog.js','utf8');
 assert.match(html,/<button type="button" class="character-overall" id="open-story-progress"[^>]+aria-controls="story-progress"/);
 assert.match(html,/<dialog id="story-progress" aria-labelledby="story-progress-heading">/);
 const defs=js.match(/const arcDefinitions=\[[^]*?\n\];/)[0];

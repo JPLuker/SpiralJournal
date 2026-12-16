@@ -1,5 +1,5 @@
 const assert=require('node:assert/strict'),fs=require('node:fs'),vm=require('node:vm');
-const html=fs.readFileSync('dist/index.html','utf8');
+const html=fs.readFileSync('docs/app/index.html','utf8');
 assert.equal((html.match(/id="profile"/g)||[]).length,1);
 const cardStart=html.indexOf('id="character-card"'), cardEnd=html.indexOf('</section>',cardStart);
 assert.ok(cardStart>=0&&cardEnd<html.indexOf('id="world-rail"'));
@@ -12,8 +12,8 @@ for(const id of ['profile','charname','charmeta','overallpercent','overallcounts
 assert.ok(html.indexOf('id="world-rail"')<html.indexOf('id="open-quests"'));
 assert.ok(html.indexOf('id="settingsdialog"')<html.indexOf('id="edit"'));
 assert.ok(html.indexOf('id="settings-advanced"')<html.indexOf('id="open-professions"'));
-const source=(file,name)=>fs.readFileSync('dist/'+file,'utf8').match(new RegExp('function '+name+'\\([^]*?\\n\\}|function '+name+'\\([^\\n]+'))?.[0];
-const app=fs.readFileSync('dist/app.js','utf8');
+const source=(file,name)=>fs.readFileSync('docs/app/'+file,'utf8').match(new RegExp('function '+name+'\\([^]*?\\n\\}|function '+name+'\\([^\\n]+'))?.[0];
+const app=fs.readFileSync('docs/app/app.js','utf8');
 const onboarding=vm.runInNewContext(app.split('\n').find(l=>l.startsWith('function needsJournalWelcome'))+'\nneedsJournalWelcome');
 assert.equal(onboarding(null,null),true);
 assert.equal(onboarding(null,'seen'),false);
