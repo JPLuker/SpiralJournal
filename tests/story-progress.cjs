@@ -1,0 +1,25 @@
+const assert=require('node:assert/strict');
+const fs=require('node:fs'),vm=require('node:vm');
+const html=fs.readFileSync('dist/index.html','utf8'), js=fs.readFileSync('dist/catalog.js','utf8');
+assert.match(html,/<button type="button" class="character-overall" id="open-story-progress"[^>]+aria-controls="story-progress"/);
+assert.match(html,/<dialog id="story-progress" aria-labelledby="story-progress-heading">/);
+const defs=js.match(/const arcDefinitions=\[[^]*?\n\];/)[0];
+const optional=js.match(/^const optionalWorlds=.*$/m)[0];
+const names=['worldDestinationList','percentOf','storyProgressFor','showPercent'];
+const scope=vm.createContext({});
+vm.runInContext([defs,optional,...names.map(n=>{
+ const a=js.indexOf('function '+n+'('), line=js.indexOf('\n',a);
+ return js.slice(a,js.at(line-1)==='}'?line:js.indexOf('\n}',a)+2);
+})].join('\n'),scope);
+const get=(rows,done)=>JSON.parse(JSON.stringify(scope.storyProgressFor(rows,new Set(done))));
+const q=(id,world,kind='Main story',order=1)=>({id,name:id,world,kind,order});
+const rows=[q('two','Wizard City','Main story',2),q('one','Wizard City'),q('krok','Krokotopia'),q('cel','Celestia'),q('interlude','Selenopolis'),q('dark','Darkmoor'),q('side','Wizard City','Side quest'),q('dungeon','Krokotopia','Dungeon step')];
+assert.deepEqual(get(rows,['side','dungeon']).rows,[['Main story',0,6],['Base story',0,3],['Expansions',0,3]]);
+assert.equal(get(rows,[]).next.id,'one');
+assert.equal(get(rows,['one']).next.id,'two');
+assert.equal(get(rows,['one','two']).next.id,'krok');
+assert.deepEqual(get(rows,['one','two','krok','cel']).rows,[['Main story',4,6],['Base story',3,3],['Expansions',1,3]]);
+assert.equal(get(rows,['one','two','krok','cel']).next.id,'interlude');
+assert.equal(get(rows,rows.map(q=>q.id)).next,undefined);
+assert.equal(scope.showPercent(999,1000),'99.9%');
+console.log('Story progress counts only tracked main quests; base, expansions, and story order passed.');

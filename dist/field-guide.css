@@ -1,0 +1,48 @@
+#field-guide { margin-block: 1rem; }
+#field-guide details { margin-block: .6rem; padding: .65rem .8rem; border: 1px solid var(--line, #716079); border-radius: .6rem; }
+#field-guide summary { cursor: pointer; font-weight: 700; padding-block: .2rem; }
+#field-guide p { margin: .7rem 0; }
+#field-guide ul { list-style: none; padding: 0; }
+#field-guide li, #field-guide .field-badge, #field-guide .field-material, #field-guide .field-log { padding: .45rem 0; }
+#field-guide .field-check { display: flex; flex-direction: row; align-items: center; gap: .65rem; margin: 0; min-height: 2rem; }
+#field-guide .field-check input { flex: 0 0 auto; width: 1.15rem; height: 1.15rem; }
+#field-guide small, #field-guide .field-badge a { display: block; margin-inline-start: 1.8rem; }
+#field-guide .field-log { display: flex; align-items: center; justify-content: space-between; gap: .5rem; }
+#field-guide .field-material { display: grid; gap: .25rem; }
+#field-guide input[type="number"] { width: min(100%, 8rem); }
+#journal-badges .field-check { display: flex; flex-direction: row; align-items: center; gap: .65rem; min-height: 2rem; }
+#journal-badges .field-check input { flex: 0 0 auto; width: 1.15rem; height: 1.15rem; }
+#journal-badges .field-badge, #journal-professions section { border-top: 1px solid var(--line, #716079); padding-block: .65rem; margin-block: .6rem; }
+#journal-badges .field-badge p, #journal-professions section p { margin: .4rem 0; }
+#journal-professions label { display: grid; gap: .25rem; margin-block: .6rem; }
+#journal-professions input[type="number"] { width: min(100%, 8rem); }
+#journal-professions .field-material small { display: block; }
+
+.journal-view.journal-screen{width:auto;max-height:none;overflow:visible}
+.journal-view[hidden]{display:none}
+.journal-view .panel{margin:0 auto 2rem;max-width:48rem;padding:clamp(1rem,4vw,2rem)}
+.journal-view-heading{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:.15rem 1rem;margin-bottom:1rem}
+.journal-view-heading h1{color:var(--school-ink);font:normal clamp(2rem,8vw,3.2rem)/1.1 Georgia,serif;margin:0}
+.journal-wizard{font-size:.9rem;color:var(--quiet);overflow-wrap:anywhere}
+.site-nav a[aria-current="page"]{border-color:var(--school-accent);color:var(--school-ink)}
+.badge-progress{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:.2rem .5rem;color:var(--school-ink);padding:.6rem .8rem;border-radius:.65rem;background:var(--school-base)}
+.badge-progress progress{grid-column:1/-1;width:100%;height:.85rem;accent-color:var(--school-accent)}
+.journal-switches,.profession-picker{display:grid;gap:.4rem;margin:1rem 0;grid-template-columns:repeat(3,minmax(0,1fr))}
+.journal-switches button,.profession-picker button{border:1px solid var(--line);min-height:42px;color:var(--school-ink)}
+.journal-switches button[aria-pressed="true"],.profession-picker button[aria-pressed="true"]{border-color:var(--school-accent);background:var(--school-base);box-shadow:inset 0 -2px var(--school-accent)}
+.badge-group h2,.profession-detail h2{font:normal 1.35rem Georgia,serif;margin:.8rem 0 .35rem}
+.badge-group ul,.craft-materials ul{list-style:none;margin:0;padding:0}
+.badge-row{display:grid;grid-template-columns:2rem minmax(0,1fr);gap:.4rem;align-items:center;border-top:1px solid var(--line);padding:.4rem 0;min-height:49px}
+.badge-row input{width:1.25rem;height:1.25rem;justify-self:center;accent-color:var(--school-accent)}
+.badge-row a{color:var(--school-ink);font-weight:700;text-underline-offset:3px}
+.badge-row small,.profession-picker small{display:block;font-size:.86rem;color:var(--quiet)}
+#journal-badges>a{display:inline-block;margin-top:.9rem}
+.profession-picker{grid-template-columns:repeat(2,minmax(0,1fr));margin-top:0}
+.profession-picker button{text-align:left;padding:.6rem .7rem;overflow-wrap:anywhere}
+#journal-professions .profession-detail{padding:.75rem;border:1px solid var(--line);border-radius:.7rem}
+.profession-detail h2{margin:0}
+.craft-materials{background:var(--school-base);border-radius:.65rem;padding:.55rem .65rem;margin:.7rem 0}
+.craft-materials summary{cursor:pointer;font-weight:700}
+#journal-professions .field-material{display:grid;grid-template-columns:minmax(0,1fr) 5rem;align-items:center;gap:0 .4rem;padding:.35rem 0;border-bottom:1px solid var(--line)}
+#journal-professions .field-material small{grid-row:2}
+#journal-professions .field-material label{grid-column:2;grid-row:1/3;margin:0;font-size:.85rem}

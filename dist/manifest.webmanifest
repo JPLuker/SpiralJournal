@@ -1,0 +1,26 @@
+{
+  "id": "/",
+  "name": "Spiral Journal",
+  "short_name": "Spiral Journal",
+  "description": "An unofficial, local-first Wizard101 quest and progress journal.",
+  "lang": "en",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "theme_color": "#201628",
+  "background_color": "#201628",
+  "icons": [
+    {
+      "src": "/icons/spiral-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icons/spiral-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}
