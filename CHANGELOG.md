@@ -2,6 +2,9 @@
 
 ## [Unreleased]
 
+### Changed
+- Open the journal directly from the main link, without a landing page.
+
 ## GitHub Pages launch
 
 ### Added
